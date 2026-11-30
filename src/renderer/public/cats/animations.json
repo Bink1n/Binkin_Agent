@@ -1,22 +1,52 @@
 {
-  "_note": "cells = [row, column] pairs on the sheet, in play order. sideFacing = which way the side-view frames face. effect: breathe | shake | hurt | bounce | type.",
+  "_note": "cells = [row, column] pairs on a sheet, in play order. layoutOf says which layout each character's sheet follows. sideFacing = which way the side-view frames face. effect: breathe | shake | hurt | bounce | type.",
   "frameSize": 192,
   "scale": 0.85,
   "sideFacing": "left",
-  "cats": { "person": "./cats/person.png", "person2": "./cats/person2.png", "person3": "./cats/person3.png", "person4": "./cats/person4.png", "person5": "./cats/person5.png" },
-  "animations": {
-    "idle":      { "cells": [[0, 0], [0, 1]], "fps": 2 },
-    "walkDown":  { "cells": [[1, 0], [0, 1]], "fps": 6, "effect": "bounce" },
-    "walkUp":    { "cells": [[1, 1], [1, 2]], "fps": 6, "effect": "bounce" },
-    "walkSide":  { "cells": [[1, 3], [1, 4]], "fps": 6, "effect": "bounce" },
-    "work":      { "cells": [[2, 5]], "fps": 1, "effect": "type" },
-    "chill":     { "cells": [[2, 0]], "fps": 1, "effect": "type" },
-    "ask":       { "cells": [[3, 3]], "fps": 1, "effect": "breathe" },
-    "happy":     { "cells": [[3, 1], [3, 2]], "fps": 3 },
-    "dance":     { "cells": [[3, 1], [3, 2]], "fps": 3 },
-    "sleep":     { "cells": [[3, 4]], "fps": 1, "effect": "breathe" },
-    "surprised": { "cells": [[0, 0]], "fps": 1, "effect": "shake" },
-    "hurt":      { "cells": [[0, 0]], "fps": 1, "effect": "hurt" },
-    "cry":       { "cells": [[0, 0]], "fps": 1, "effect": "hurt" }
+  "cats": {
+    "person": "./cats/person.png",
+    "person2": "./cats/person2.png",
+    "person3": "./cats/person3.png",
+    "person4": "./cats/person4.png",
+    "person5": "./cats/person5.png"
+  },
+  "layoutOf": {
+    "person": "directional",
+    "person2": "front",
+    "person3": "front",
+    "person4": "front",
+    "person5": "front"
+  },
+  "layouts": {
+    "directional": {
+      "idle":      { "cells": [[0, 0], [0, 1]], "fps": 2 },
+      "walkDown":  { "cells": [[1, 0], [0, 1]], "fps": 6, "effect": "bounce" },
+      "walkUp":    { "cells": [[1, 1], [1, 2]], "fps": 6, "effect": "bounce" },
+      "walkSide":  { "cells": [[1, 3], [1, 4]], "fps": 6, "effect": "bounce" },
+      "work":      { "cells": [[2, 5]], "fps": 1, "effect": "type" },
+      "chill":     { "cells": [[2, 0]], "fps": 1, "effect": "type" },
+      "ask":       { "cells": [[3, 3]], "fps": 1, "effect": "breathe" },
+      "happy":     { "cells": [[3, 1], [3, 2]], "fps": 3 },
+      "dance":     { "cells": [[3, 1], [3, 2]], "fps": 3 },
+      "sleep":     { "cells": [[3, 4]], "fps": 1, "effect": "breathe" },
+      "surprised": { "cells": [[0, 0]], "fps": 1, "effect": "shake" },
+      "hurt":      { "cells": [[0, 0]], "fps": 1, "effect": "hurt" },
+      "cry":       { "cells": [[0, 0]], "fps": 1, "effect": "hurt" }
+    },
+    "front": {
+      "idle":      { "cells": [[0, 0], [0, 1]], "fps": 2 },
+      "walkDown":  { "cells": [[1, 0], [1, 1], [1, 2], [1, 1]], "fps": 6, "effect": "bounce" },
+      "walkUp":    { "cells": [[1, 3], [1, 4]], "fps": 6, "effect": "bounce" },
+      "walkSide":  { "cells": [[1, 3], [1, 4]], "fps": 6, "effect": "bounce" },
+      "work":      { "cells": [[2, 5]], "fps": 1, "effect": "type" },
+      "chill":     { "cells": [[2, 0]], "fps": 1, "effect": "breathe" },
+      "ask":       { "cells": [[2, 0]], "fps": 1, "effect": "breathe" },
+      "happy":     { "cells": [[3, 2], [3, 3]], "fps": 3 },
+      "dance":     { "cells": [[3, 2], [3, 3]], "fps": 3 },
+      "sleep":     { "cells": [[3, 4]], "fps": 1, "effect": "breathe" },
+      "surprised": { "cells": [[0, 0]], "fps": 1, "effect": "shake" },
+      "hurt":      { "cells": [[0, 0]], "fps": 1, "effect": "hurt" },
+      "cry":       { "cells": [[0, 0]], "fps": 1, "effect": "hurt" }
+    }
   }
 }

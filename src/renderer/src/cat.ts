@@ -5,13 +5,28 @@ export type Anim = 'idle' | 'walkDown' | 'walkUp' | 'walkSide' | 'work' | 'ask' 
 type Effect = 'breathe' | 'shake' | 'hurt' | 'bounce' | 'type'
 
 interface AnimDef { cells: [number, number][]; fps: number; loop?: boolean; effect?: Effect }
-interface Atlas { frameSize: number; scale?: number; sideFacing?: 'left' | 'right'; cats: Record<string, string>; animations: Record<Anim, AnimDef> }
+type AnimMap = Record<string, AnimDef>
+interface Atlas {
+  frameSize: number
+  scale?: number
+  sideFacing?: 'left' | 'right'
+  cats: Record<string, string> // character -> sprite sheet
+  layouts: Record<string, AnimMap> // layout name -> which cells each animation uses
+  layoutOf: Record<string, string> // character -> layout name (default: the first layout)
+}
 
 const FALLBACK_TINT = 0xc9a27a
 
 let atlas: Atlas | null = null
 const sheets = new Map<string, Texture | null>()
 const frameCache = new Map<string, Texture[] | null>()
+
+/** The animation definition for this character's sheet layout (falls back to idle). */
+function defFor(color: string, anim: Anim): AnimDef | undefined {
+  const names = Object.keys(atlas?.layouts ?? {})
+  const map = atlas?.layouts[atlas?.layoutOf[color] ?? names[0]]
+  return map?.[anim] ?? map?.idle
+}
 
 export async function loadAtlas() {
   atlas = await (await fetch('./cats/animations.json')).json()
@@ -44,7 +59,7 @@ async function framesFor(color: string, anim: Anim): Promise<Texture[] | null> {
   if (frameCache.has(key)) return frameCache.get(key)!
   const sheet = await sheetFor(color)
   let list: Texture[] | null = null
-  const def = atlas?.animations[anim]
+  const def = defFor(color, anim)
   if (sheet && atlas && def) {
     const s = atlas.frameSize
     list = def.cells.map(([row, col]) =>
@@ -120,7 +135,7 @@ export class Cat extends Container {
       } else {
         this.sprite.textures = frames
       }
-      const def = atlas.animations[anim]
+      const def = defFor(this.color, anim)!
       this.effect = def.effect
       this.sprite.animationSpeed = def.fps / 60 // ticker runs at 60 fps
       this.sprite.loop = def.loop ?? true
