@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>Purrfice</title>
+  <style>
+    :root { --bg:#14202b; --panel:#0e1720; --line:#2c3e4c; --text:#e8eef2; --mute:#8ea1b0; --accent:#7fe0c3; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px system-ui, sans-serif; }
+    #app { display:grid; grid-template-rows:auto 1fr auto; height:100%; }
+    header, footer { display:flex; gap:8px; padding:10px 14px; background:var(--panel); border-color:var(--line); align-items:center; }
+    header { border-bottom:1px solid var(--line); }
+    footer { border-top:1px solid var(--line); }
+    input, select, button { font:inherit; color:var(--text); background:#1b2a37; border:1px solid var(--line); border-radius:6px; padding:7px 10px; }
+    input:focus, select:focus, button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    button { cursor:pointer; }
+    button.primary { background:var(--accent); color:#0b1a16; border-color:var(--accent); font-weight:600; }
+    #say { flex:1; }
+    main { display:grid; grid-template-columns:1fr 520px; min-height:0; }
+    #office { position:relative; overflow:hidden; }
+    aside { display:flex; flex-direction:column; border-left:1px solid var(--line); background:var(--panel); min-height:0; }
+    #who { padding:10px 14px; color:var(--mute); border-bottom:1px solid var(--line); }
+    #terms { flex:1; position:relative; min-height:0; }
+    .term { position:absolute; inset:6px; display:none; }
+    .term.active { display:block; }
+    @media (max-width: 900px) { main { grid-template-columns:1fr; } aside { display:none; } }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <input id="name" placeholder="Name" size="12" />
+      <input id="command" list="presets" placeholder="Command (empty = shell)" size="24" />
+      <datalist id="presets"><option value="claude"></option><option value="codex"></option><option value="gemini"></option></datalist>
+      <select id="color" aria-label="Character"><option value="person">Person</option><option value="person2">Person 2</option><option value="person3">Person 3</option><option value="person4">Person 4</option><option value="person5">Person 5</option></select>
+      <button id="hire" class="primary">Hire</button>
+    </header>
+    <main>
+      <div id="office"></div>
+      <aside><div id="who"></div><div id="terms"></div></aside>
+    </main>
+    <footer>
+      <input id="say" placeholder="Type to the selected agent. Enter sends to its terminal." />
+      <button id="mail">Send as mail</button>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

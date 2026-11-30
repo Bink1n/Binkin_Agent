@@ -1,0 +1,5 @@
+node_modules
+out
+dist
+# ToffeeCraft's licence forbids redistributing the pack. Keep these out of git.
+src/renderer/public/cats/toffeecraft/
