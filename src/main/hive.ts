@@ -59,7 +59,7 @@ export class Hive extends EventEmitter {
       join(dest.inbox, `${Date.now()}-${from}.json`),
       JSON.stringify({ from, to, subject, body, at: new Date().toISOString() }, null, 2)
     )
-    const env: Envelope = { from, to, subject }
+    const env: Envelope = { from, to, subject, body }
     this.emit('envelope', env)
     return true
   }

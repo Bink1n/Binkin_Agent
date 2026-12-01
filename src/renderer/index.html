@@ -24,6 +24,20 @@
     #terms { flex:1; position:relative; min-height:0; }
     .term { position:absolute; inset:6px; display:none; }
     .term.active { display:block; }
+    .term .log { height:calc(100% - 26px); overflow:auto; padding:6px 8px; }
+    .term .usage { height:26px; line-height:26px; padding:0 8px; color:var(--mute); font-size:12px; }
+    .msg { margin:0 0 10px; padding:8px 10px; border-radius:8px; white-space:pre-wrap; line-height:1.45; max-width:94%; overflow-wrap:anywhere; }
+    .msg.you { background:#1b2a37; margin-left:auto; }
+    .msg.bot { background:#16303a; }
+    .msg.err { background:#3a1d1d; color:#ffb4b4; }
+    .msg.sys { color:var(--mute); padding:0 2px; }
+    dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:18px; width:min(440px,90vw); }
+    dialog::backdrop { background:rgba(0,0,0,.55); }
+    dialog p { margin:0 0 10px; line-height:1.45; color:var(--mute); }
+    dialog input { width:100%; margin-bottom:10px; }
+    dialog .row { display:flex; gap:8px; justify-content:flex-end; }
+    #keystatus { color:var(--accent); min-height:1.3em; }
+    [hidden] { display:none !important; }
     @media (max-width: 900px) { main { grid-template-columns:1fr; } aside { display:none; } }
   </style>
 </head>
@@ -31,10 +45,13 @@
   <div id="app">
     <header>
       <input id="name" placeholder="Name" size="12" />
+      <select id="kind" aria-label="Agent type"><option value="terminal">Terminal agent</option><option value="api">Claude (API)</option></select>
+      <select id="model" aria-label="Model" hidden><option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option><option value="claude-sonnet-5-5">Sonnet 5.5</option><option value="claude-opus-5-5">Opus 5.5</option></select>
       <input id="command" list="presets" placeholder="Command (empty = shell)" size="24" />
       <datalist id="presets"><option value="claude"></option><option value="codex"></option><option value="gemini"></option></datalist>
       <select id="color" aria-label="Character"><option value="person">Person</option><option value="person2">Person 2</option><option value="person3">Person 3</option><option value="person4">Person 4</option><option value="person5">Person 5</option></select>
       <button id="hire" class="primary">Hire</button>
+      <button id="keybtn" title="Anthropic API key for Claude (API) agents">API key</button>
     </header>
     <main>
       <div id="office"></div>
@@ -42,9 +59,20 @@
     </main>
     <footer>
       <input id="say" placeholder="Type to the selected agent. Enter sends to its terminal." />
+      <button id="stop" hidden>Stop</button>
       <button id="mail">Send as mail</button>
     </footer>
   </div>
+  <dialog id="keydlg">
+    <p>Paste your Anthropic API key. It is saved encrypted on this PC and is never shown again. Claude (API) agents are billed per use on your Console account.</p>
+    <input id="keyinput" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
+    <p id="keystatus"></p>
+    <div class="row">
+      <button id="keyclear">Remove key</button>
+      <button id="keyclose">Close</button>
+      <button id="keysave" class="primary">Save</button>
+    </div>
+  </dialog>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -88,6 +88,13 @@ export class SessionManager extends EventEmitter {
     this.agents.get(id)?.proc.kill()
   }
 
+  /** Ends every shell. Called when the app quits so nothing keeps running in the background. */
+  killAll() {
+    for (const a of this.agents.values()) {
+      try { a.proc.kill() } catch { /* already gone */ }
+    }
+  }
+
   /** Types a short heads-up into the recipient's terminal. */
   nudge(id: string, text: string) {
     // Plain shell (no command): make it a comment so the shell does not try to run it.
