@@ -19,7 +19,8 @@ const api: PurrficeApi = {
   onUser: (cb) => { ipcRenderer.on('agent:user', (_e, id, t) => cb(id, t)) },
   onChunk: (cb) => { ipcRenderer.on('agent:chunk', (_e, id, t) => cb(id, t)) },
   onReply: (cb) => { ipcRenderer.on('agent:reply', (_e, id, u) => cb(id, u)) },
-  onChatError: (cb) => { ipcRenderer.on('agent:chat-error', (_e, id, m) => cb(id, m)) }
+  onChatError: (cb) => { ipcRenderer.on('agent:chat-error', (_e, id, m) => cb(id, m)) },
+  onNote: (cb) => { ipcRenderer.on('agent:note', (_e, id, t) => cb(id, t)) }
 }
 
 contextBridge.exposeInMainWorld('api', api)

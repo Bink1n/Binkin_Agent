@@ -9,6 +9,7 @@ export interface SpawnRequest {
   cwd?: string
   kind?: AgentKind // default: terminal
   model?: string // API agents only
+  boss?: boolean // API agents only: can look at the team and delegate work
 }
 
 export interface AgentInfo {
@@ -20,6 +21,7 @@ export interface AgentInfo {
   inbox: string
   outbox: string
   kind?: AgentKind // unset = terminal
+  boss?: boolean
 }
 
 export interface Envelope {
@@ -54,4 +56,5 @@ export interface PurrficeApi {
   onChunk(cb: (id: string, text: string) => void): void
   onReply(cb: (id: string, usage: Usage) => void): void
   onChatError(cb: (id: string, message: string) => void): void
+  onNote(cb: (id: string, text: string) => void): void
 }

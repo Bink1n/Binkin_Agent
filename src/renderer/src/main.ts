@@ -62,14 +62,16 @@ async function hire() {
   const name = $<HTMLInputElement>('name').value || `agent-${seats.size + 1}`
   const command = $<HTMLInputElement>('command').value.trim()
   const color = $<HTMLSelectElement>('color').value
-  const kind = $<HTMLSelectElement>('kind').value as AgentKind
+  const choice = $<HTMLSelectElement>('kind').value
+  const kind: AgentKind = choice === 'terminal' ? 'terminal' : 'api'
+  const boss = choice === 'boss'
   const model = $<HTMLSelectElement>('model').value
 
   if (kind === 'api' && !(await window.api.keyStatus())) {
     void openKeyDialog('Add your Anthropic API key first.')
     return
   }
-  const info = await window.api.spawn({ name, command, color, kind, model })
+  const info = await window.api.spawn({ name, command, color, kind, model, boss })
 
   const el = document.createElement('div')
   el.className = 'term'
@@ -83,7 +85,9 @@ async function hire() {
     el.append(log, usageEl)
     const seat: Seat = { name: info.name, state: info.state, kind, el, log, usageEl, bot: null, busy: false, tokensIn: 0, tokensOut: 0 }
     seats.set(info.id, seat)
-    addMsg(seat, 'sys', `Connected to ${model}. Type below and press Enter.`)
+    addMsg(seat, 'sys', boss
+      ? `Connected to ${model} as the boss. Hire some agents, then ask it to get something done. Type below and press Enter.`
+      : `Connected to ${model}. Type below and press Enter.`)
     showUsage(seat)
   } else {
     const term = new Terminal({ fontSize: 13, cursorBlink: true, theme: { background: '#0e1720' } })
@@ -123,7 +127,7 @@ function wireKeyDialog() {
 
 function wireKindPicker() {
   const apply = () => {
-    const api = $<HTMLSelectElement>('kind').value === 'api'
+    const api = $<HTMLSelectElement>('kind').value !== 'terminal'
     $('model').hidden = !api
     const cmd = $<HTMLInputElement>('command')
     cmd.placeholder = api ? 'Role / instructions (optional)' : 'Command (empty = shell)'
@@ -174,6 +178,10 @@ async function init() {
     s.tokensOut = (s.tokensOut ?? 0) + usage.output
     showUsage(s)
     if (id === selected) select(id)
+  })
+  window.api.onNote((id, text) => {
+    const s = seats.get(id)
+    if (s?.log) addMsg(s, 'sys', text)
   })
   window.api.onChatError((id, message) => {
     const s = seats.get(id)

@@ -45,7 +45,7 @@
   <div id="app">
     <header>
       <input id="name" placeholder="Name" size="12" />
-      <select id="kind" aria-label="Agent type"><option value="terminal">Terminal agent</option><option value="api">Claude (API)</option></select>
+      <select id="kind" aria-label="Agent type"><option value="terminal">Terminal agent</option><option value="api">Claude (API)</option><option value="boss">Boss (Claude, delegates)</option></select>
       <select id="model" aria-label="Model" hidden><option value="claude-haiku-5-5">Haiku 5.5 (cheapest)</option><option value="claude-sonnet-5-5">Sonnet 5.5</option><option value="claude-opus-5-5">Opus 5.5</option></select>
       <input id="command" list="presets" placeholder="Command (empty = shell)" size="24" />
       <datalist id="presets"><option value="claude"></option><option value="codex"></option><option value="gemini"></option></datalist>
