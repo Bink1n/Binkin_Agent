@@ -1,0 +1,6 @@
+# Normalize line endings so Windows (CRLF) edits do not show up as full-file changes.
+* text=auto
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
