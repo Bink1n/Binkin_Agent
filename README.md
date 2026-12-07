@@ -531,5 +531,3 @@ which makes those phantom changes disappear.
 - The character sheets and office background are AI-generated pixel art.
 - Third-party art packs with restrictive licenses (for example ToffeeCraft's Cat Pack) must **not** be committed. The
   `.gitignore` already excludes `src/renderer/public/cats/toffeecraft/`.
-#   B i n k i n _ A g e n t  
- 
