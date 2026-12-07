@@ -4,7 +4,7 @@ import * as pty from '@lydell/node-pty'
 import type { AgentInfo, AgentState, SpawnRequest } from '../shared/types'
 import type { Hive } from './hive'
 
-const ANSI = /\x1b\[[0-9;?]*[ -/]*[@-~]/g
+const ANSI = /\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-9;?]*[ -/]*[@-~]/g
 const ASK = /(\(y\/n\)|\[y\/n\]|do you want to|approve|proceed\?|press enter)/i
 const IDLE_AFTER_MS = 2500
 
@@ -57,6 +57,8 @@ export class SessionManager extends EventEmitter {
     proc.onData((data) => {
       this.emit('data', id, data)
       const tail = data.replace(ANSI, '')
+      // Ignore tiny redraws (cursor, status bar refresh): they are not real work.
+      if (tail.trim().length < 4) return
       this.setState(id, ASK.test(tail) ? 'asking' : 'working')
       clearTimeout(live.timer)
       live.timer = setTimeout(() => {
